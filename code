@@ -1,0 +1,82 @@
+using System;
+using System.Collections.Generic;
+using System.Windows.Forms;
+
+namespace ChatApp
+{
+    public partial class Form1 : Form
+    {
+        Dictionary<string, List<string>> chats =
+            new Dictionary<string, List<string>>();
+
+        string currentChat = "global";
+
+        public Form1()
+        {
+            InitializeComponent();
+
+            chats["global"] = new List<string>();
+            chats["work"] = new List<string>();
+
+            listBoxChats.Items.Add("global");
+            listBoxChats.Items.Add("work");
+
+            listBoxChats.SelectedIndex = 0;
+        }
+
+        private void listBoxChats_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            currentChat = listBoxChats.SelectedItem.ToString();
+
+            LoadChat();
+        }
+
+        void LoadChat()
+        {
+            listBoxMsg.Items.Clear();
+
+            if (!chats.ContainsKey(currentChat))
+                return;
+
+            foreach (var m in chats[currentChat])
+            {
+                listBoxMsg.Items.Add(m);
+            }
+        }
+
+        private void buttonSend_Click(object sender, EventArgs e)
+        {
+            string msg = textBoxMsg.Text;
+
+            if (msg == "")
+                return;
+
+            if (!chats.ContainsKey(currentChat))
+            {
+                chats[currentChat] = new List<string>();
+            }
+
+            chats[currentChat].Add(msg);
+
+            listBoxMsg.Items.Add(msg);
+
+            textBoxMsg.Clear();
+        }
+
+        private void buttonAddChat_Click(object sender, EventArgs e)
+        {
+            string name = textBoxMsg.Text;
+
+            if (name == "")
+                return;
+
+            if (!chats.ContainsKey(name))
+            {
+                chats[name] = new List<string>();
+                listBoxChats.Items.Add(name);
+            }
+
+            textBoxMsg.Clear();
+        }
+    }
+}
